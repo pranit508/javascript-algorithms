@@ -11,7 +11,7 @@ Target: `src/algorithms/graph/depth-first-search/depthFirstSearch.js`.
 
 ## Branch exercised
 
-There is no documented exception, rejection, or absent-result branch in `initCallbacks`. Its contract is total for omitted callbacks. The test therefore exercises the real fallback at source line 17:
+There is no documented exception, rejection, or absent-result branch in `initCallbacks`. Its contract is total for omitted callbacks. The test therefore exercises the real fallback at source line 36:
 
 ```js
 initiatedCallback.allowTraversal = callbacks.allowTraversal || allowTraversalCallback;
