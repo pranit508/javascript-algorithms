@@ -1,6 +1,6 @@
 {
   "source": "src/algorithms/graph/depth-first-search/depthFirstSearch.js",
-  "target_branch": "initCallbacks fallback for missing allowTraversal at line 17",
+  "target_branch": "initCallbacks fallback for missing allowTraversal at line 36",
   "graph": {
     "directed": true,
     "vertices": ["A", "B", "C", "D"],
