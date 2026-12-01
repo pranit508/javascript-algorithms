@@ -2,6 +2,13 @@
 
 Target: `src/algorithms/math/pascal-triangle/pascalTriangle.js`
 
+## Existing public contract recorded before the refactor
+
+- Input: one `lineNumber` argument, documented as a zero-based row index in the function JSDoc.
+- Result: a JavaScript `number[]` containing that row's binomial coefficients.
+- Mutation: the function creates a fresh local array initialized to `[1]` and fills its later indices; it does not mutate caller-owned data.
+- External dependencies: none.
+
 ## Fixture and preconditions
 
 - The public argument is `lineNumber`, documented as zero-based in the target's JSDoc, lines 2-4.
