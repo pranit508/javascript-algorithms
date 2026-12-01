@@ -28,6 +28,10 @@ def run(command):
     }
 
 
+def save(results):
+    RESULTS_PATH.write_text(json.dumps(results, indent=2) + "\n")
+
+
 def main():
     results = {
         "node_version": subprocess.check_output(
@@ -43,21 +47,21 @@ def main():
     install = run(["npm", "ci"])
     results["checks"].append(install)
     if install["exit_code"] != 0:
-        RESULTS_PATH.write_text(json.dumps(results, indent=2) + "\\n")
+        save(results)
         raise SystemExit(install["exit_code"])
 
     example = run(["node", "work/R51-T027/example.mjs"])
     results["checks"].append(example)
     if example["exit_code"] != 0:
-        RESULTS_PATH.write_text(json.dumps(results, indent=2) + "\\n")
+        save(results)
         raise SystemExit(example["exit_code"])
 
     test = run(["npm", "test", "--", "--runInBand"])
-    match = re.search(r"Tests:\\s+(\\d+) passed", test["output"])
+    match = re.search(r"Tests:\s+(\d+) passed", test["output"])
     results["jest_test_count"] = int(match.group(1)) if match else None
     results["checks"].append(test)
+    save(results)
 
-    RESULTS_PATH.write_text(json.dumps(results, indent=2) + "\\n")
     if test["exit_code"] != 0:
         raise SystemExit(test["exit_code"])
     if not results["jest_test_count"]:
