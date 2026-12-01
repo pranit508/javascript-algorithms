@@ -2,7 +2,6 @@
 """Focused, failure-propagating checks for R51-T026."""
 
 import json
-import os
 import re
 import subprocess
 import sys
@@ -14,7 +13,6 @@ WORK = Path(__file__).resolve().parent
 FIXTURES_PATH = WORK / "fixtures.json"
 RESULTS_PATH = WORK / "results.json"
 TARGET = "src/algorithms/math/pascal-triangle/pascalTriangle.js"
-TEST_PATH = "src/algorithms/math/pascal-triangle/__test__/pascalTriangle.test.js"
 
 
 def run(command, *, cwd=ROOT):
